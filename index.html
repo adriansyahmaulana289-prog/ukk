@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Toko online fashion modern dengan koleksi kaos terbaru dan diskon menarik.">
+  <title>Website Ecommerce</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+
+<body>
+  <section id="header">
+    <a href="index.html"><img src="image/logo.png" class="logo" alt="Logo"></a>
+    <nav>
+      <ul id="navbar">
+        <li><a class="active" href="index.html">Beranda</a></li>
+        <li><a href="shop.html">Toko</a></li>
+        <li><a href="about.html">Tentang</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+        <li><a href="login.html">Masuk</a></li>
+        <li><a href="admin.html">Admin</a></li>
+        <li><a href="petugas.html">Petugas</a></li>
+        <li><a href="tracking.html">Lacak Pesanan</a></li>
+        <li style="padding: 0;"><a href="cart.html" class="cart-link" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; font-size: 24px; color: #333; text-decoration: none;">
+          🛒<span id="cart-count" style="font-size: 12px; background: red; color: white; border-radius: 50%; padding: 2px 6px; margin-left: -10px; margin-top: -15px; position: relative; display: inline-block;">0</span>
+        </a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <main>
+  <section id="hero">
+    <h4>Penawaran Spesial</h4>
+    <h1>Produk Terbaik</h1>
+    <p>Hemat lebih dengan kupon & diskon hingga 70%!</p>
+    <button onclick="window.location.href='shop.html'">Belanja Sekarang</button>
+  </section>
+  
+  <section id="product1" class="section-p1">
+    <h2>Produk Terlaris</h2>
+    <p>Koleksi Kaos Terbaru Desain Modern</p>
+
+    <div class="pro-container">
+
+      <!-- Product 1 -->
+      <div class="pro" data-id="1" data-name="Kaos Astronaut Kartun" data-price="78000">
+        <img src="image/product/Elbert____Shirt_met_lange_mouwen__1_-removebg-preview (1) 1.png" alt="Kaos">
+        <div class="des">
+          <span>adidas</span>
+          <h5>Kaos Astronaut Kartun</h5>
+          <div class="star">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star-half-o"></i>
+            <span class="rating-value">4.5</span>
+          </div>
+          <h4>78k</h4>
+        </div>
+
+        <a href="#" onclick="addToCartIndex(event, this);return false;" class="add-to-cart-btn">🛒 Tambah ke Keranjang</a>
+
+      </div>
+
+      <!-- Product 2 -->
+      <div class="pro" data-id="2" data-name="Kaos Olahraga Tinggi Performa" data-price="95000">
+        <img src="image/product/p2.png" alt="Kaos">
+        <div class="des">
+          <span>nike</span>
+          <h5>Kaos Olahraga Tinggi Performa</h5>
+          <div class="star">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <span class="rating-value">5.0</span>
+          </div>
+          <h4>95k</h4>
+        </div>
+        <a href="#" onclick="addToCartIndex(event, this);return false;" class="add-to-cart-btn">🛒 Tambah ke Keranjang</a>
+        <div class="comments-section"></div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="pro" data-id="3" data-name="Kemeja Polo Klasik" data-price="82000">
+        <img src="image/product/p3.png" alt="Kemeja">
+        <div class="des">
+          <span>puma</span>
+          <h5>Kemeja Polo Klasik</h5>
+          <div class="star">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star-half-o"></i>
+            <span class="rating-value">4.5</span>
+          </div>
+          <h4>82k</h4>
+        </div>
+        <a href="#" onclick="addToCartIndex(event, this);return false;" class="add-to-cart-btn">🛒 Tambah ke Keranjang</a>
+        <div class="comments-section"></div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="pro" data-id="4" data-name="Tank Top Latihan" data-price="88000">
+        <img src="image/product/p4.png" alt="Tank Top">
+        <div class="des">
+          <span>under armour</span>
+          <h5>Tank Top Latihan</h5>
+          <div class="star">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <span class="rating-value">5.0</span>
+          </div>
+          <h4>88k</h4>
+        </div>
+        <a href="#" onclick="addToCartIndex(event, this);return false;" class="add-to-cart-btn">🛒 Tambah ke Keranjang</a>
+        <div class="comments-section"></div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="pro" data-id="5" data-name="Kaos Sablon Grafis" data-price="75000">
+        <img src="image/product/p5.png" alt="Kaos">
+        <div class="des">
+          <span>reebok</span>
+          <h5>Kaos Sablon Grafis</h5>
+          <div class="star">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star-half-o"></i>
+            <span class="rating-value">4.5</span>
+          </div>
+          <h4>75k</h4>
+        </div>
+        <a href="#" onclick="addToCartIndex(event, this);return false;" class="add-to-cart-btn">🛒 Tambah ke Keranjang</a>
+        <div class="comments-section"></div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="pro" data-id="6" data-name="Kemeja Polo Bergaris" data-price="92000">
+        <img src="image/product/p6.png" alt="Kemeja">
+        <div class="des">
+          <span>adidas</span>
+          <h5>Kemeja Polo Bergaris</h5>
+          <div class="star">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <span class="rating-value">5.0</span>
+          </div>
+          <h4>92k</h4>
+        </div>
+        <a href="#" onclick="addToCartIndex(event, this);return false;" class="add-to-cart-btn">🛒 Tambah ke Keranjang</a>
+        <div class="comments-section"></div>
+      </div>
+
+    </div>
+  </section>
+  
+  <section id="banner" class="section-m1">
+    <h4>Perbaikan</h4>
+    <h2>Dapatkan diskon hingga<span> 70% </span>untuk kaos</h2>
+    <button class="normal">Jelajahi Lebih</button>
+  </section>
+  
+  <section id="sm-banner" class="section-p1">
+    <div class="banner-box">
+      <h4>Penawaran Gila</h4>
+      <h2>Beli 1 Gratis 1</h2>
+      <span class="sale">Diskon sepatu dan kaos</span>
+      <button class="white">Pelajari Lebih</button>
+    </div>
+    <div class="banner-box banner-box2">
+      <h4>Penawaran Gila</h4>
+      <h2>Beli 1 Gratis 1</h2>
+      <span class="sale">Diskon sepatu dan kaos</span>
+      <button class="white">Pelajari Lebih</button>
+    </div>
+  </section>
+  
+  <section id="newsletter" class="section-p1 section-m1">
+    <div class="news text">
+      <h4>Daftar Newsletter</h4>
+      <p>Dapatkan update terbaru tentang produk baru dan promo mendatang<span>!</span></p>
+    </div>
+    <div class="from">
+      <input type="email" placeholder="Masukkan alamat email Anda">
+      <button class="normal">Daftar</button>
+    </div>
+  </section>
+  
+  <footer class="section-p1">
+    <div class="col">
+      <a href="#"><img class="logo" src="image/logo.png" alt="logo"></a>
+      <h4>Kontak</h4>
+      <p><strong>Alamat: </strong>kota depok </p>
+      <p><strong>Telepon: </strong> (+62 8777-4050-7980)</p>
+      <p><strong>Jam: </strong>10:00 - 18:00, sin - jum</p>
+      <h4>Ikuti Kami</h4>
+      <div class="follow">
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-instagram"></i>
+      </div>
+    </div>
+    <div class="col">
+      <h4>Tentang </h4>
+      <a href="about.html">Tentang Kami</a>
+<a href="#">Informasi Pengiriman</a>
+      <a href="privacy-policy.html">Kebijakan Privasi</a>
+      <a href="layanan-kami.html">Layanan Kami</a>
+      <a href="terms-service.html">Syarat & Ketentuan</a>
+      <a href="contact.html">Hubungi Kami</a>
+    </div>
+    <div class="col">
+      <h4>Akun </h4>
+      <a href="login.html">Masuk</a>
+      <a href="cart.html">Lihat Keranjang</a>
+      <a href="#">Daftar Keinginan</a>
+      <a href="#">Lacak Pesanan</a>
+      <a href="#">Bantuan</a>
+    </div>
+    <div class="col install">
+      <h4>Install Aplikasi</h4>
+      <p>dari App Store atau Google Play</p>
+      <div class="row">
+        <img src="image/pay/polotno.png" alt="">
+        <img src="image/pay/IPhone_Google_Play_App_Store_Apple_PNG-removebg-preview 1.png" alt="">
+      </div>
+      <p>Gerbang Pembayaran Aman</p>
+      <img src="image/pay.png" alt="">
+    </div>
+  </footer>
+  
+  <script src="script.js"></script>
+</body>
+</html>
+
+ 

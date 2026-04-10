@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan Kami - Ecommerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="header">
+    <a href="index.html"><img src="image/logo.png" class="logo" alt="Logo"></a>
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="layanan-kami.html" class="active">Layanan Kami</a></li>
+            <li><a href="shop.html">Toko</a></li>
+            <li style="padding: 0;"><a href="cart.html" class="cart-link">🛒<span id="cart-count-layanan">0</span></a></li>
+        </ul>
+    </div>
+</section>
+
+<section id="layanan" class="section-p1">
+    <h2>Layanan Kami</h2>
+    <p>Layanan lengkap untuk pengalaman belanja terbaik</p>
+    
+    <div class="layanan-grid">
+        <div class="layanan-item">
+            <i class="fa fa-truck"></i>
+            <h3>Pengiriman Cepat</h3>
+            <p>Pengiriman ke seluruh Indonesia dalam 2-5 hari. Tracking real-time via resi JNE.</p>
+        </div>
+        
+        <div class="layanan-item">
+            <i class="fa fa-credit-card"></i>
+            <h3>Pembayaran Aman</h3>
+            <p>COD (Bayar di Tempat) aman. Diskon 70% pembelian pertama + ongkir flat Rp10k.</p>
+        </div>
+        
+        <div class="layanan-item">
+            <i class="fa fa-headphones"></i>
+            <h3>24/7 Support</h3>
+            <p>CS responsif via WhatsApp. Live chat dan tracking pesanan mudah.</p>
+        </div>
+        
+        <div class="layanan-item">
+            <i class="fa fa-undo"></i>
+            <h3>Garansi Retur</h3>
+            <p>Retur 7 hari gratis jika ukuran/sablon salah. Cek status di profile.</p>
+        </div>
+        
+        <div class="layanan-item">
+            <i class="fa fa-gift"></i>
+            <h3>Promo Spesial</h3>
+            <p>Diskon hingga 70%, BOGO, flash sale. Cek newsletter untuk update.</p>
+        </div>
+        
+        <div class="layanan-item">
+            <i class="fa fa-shield"></i>
+            <h3>Keamanan Terjamin</h3>
+            <p>Data aman di browser Anda. Kebijakan privasi GDPR compliant.</p>
+        </div>
+    </div>
+    
+    <div style="text-align:center; margin-top:40px;">
+        <a href="index.html" class="normal">Mulai Belanja</a>
+    </div>
+</section>
+
+<script src="script.js"></script>
+<script>
+    updateCartCount();
+</script>
+
+<style>
+.layanan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+.layanan-item {
+    text-align: center;
+    padding: 30px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+.layanan-item:hover {
+    transform: translateY(-10px);
+}
+.layanan-item i {
+    font-size: 48px;
+    color: #27ae60;
+    margin-bottom: 20px;
+}
+.layanan-item h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+</style>
+</body>
+</html>
+

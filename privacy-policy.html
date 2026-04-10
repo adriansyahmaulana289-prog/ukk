@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebijakan Privasi - Ecommerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="header">
+    <a href="index.html"><img src="image/logo.png" class="logo" alt="Logo"></a>
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="shop.html">Toko</a></li>
+            <li><a href="about.html">Tentang</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li style="padding: 0;"><a href="cart.html" class="cart-link">🛒<span id="cart-count-privacy">0</span></a></li>
+        </ul>
+    </div>
+</section>
+
+<section id="page-content" class="section-p1">
+    <h2>Kebijakan Privasi</h2>
+    <div class="policy-content">
+        <p><strong>Terakhir Diperbarui:</strong> 1 Januari 2024</p>
+        
+        <h3>1. Informasi yang Kami Kumpulkan</h3>
+        <ul>
+            <li>Nama, email, nomor telepon (checkout)</li>
+            <li>Riwayat pesanan dan keranjang</li>
+            <li>Data login (localStorage)</li>
+        </ul>
+        
+        <h3>2. Bagaimana Kami Menggunakan Data</h3>
+        <p>Data digunakan untuk:</p>
+        <ul>
+            <li>Proses pesanan dan pengiriman</li>
+            <li>Personalisasi promo (first purchase 70%)</li>
+            <li>Riwayat pesanan di profile</li>
+        </ul>
+        
+        <h3>3. Keamanan Data</h3>
+        <p>Data disimpan aman di localStorage browser Anda. Tidak ada server eksternal.</p>
+        
+        <h3>4. Cookie & Tracking</h3>
+        <p>Gunakan browser private untuk opt-out. Data tidak dibagikan pihak ketiga.</p>
+        
+        <h3>5. Hak Pengguna</h3>
+        <ul>
+            <li>Hapus akun: logout + clear localStorage</li>
+            <li>Hapus riwayat: F12 → Application → LocalStorage → delete</li>
+        </ul>
+        
+        <a href="index.html" class="normal">Kembali ke Beranda</a>
+    </div>
+</section>
+
+<script src="script.js"></script>
+<script>
+    updateCartCount();
+</script>
+</body>
+</html>

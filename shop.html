@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko - Website Ecommerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+<body>
+<section id="header">
+    <a href="index.html"><img src="image/logo.png" class="logo" alt="Logo"></a>
+    <div>
+        <ul id="navbar">
+            <li style="padding: 0;"><a href="cart.html" class="cart-link">🛒<span id="cart-count-shop">0</span></a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</section>
+
+<section id="page-header">
+    <h2>#DiRumah</h2>
+    <p>Hemat lebih dengan kupon & diskon hingga 70%!</p>
+</section>
+
+<section id="product1" class="section-p1">
+    <h2>Produk Unggulan</h2>
+    <p>Koleksi Musim Panas Desain Modern</p>
+    
+      <div class="search-section" style="margin: 20px 0; text-align: center;">
+      <input type="text" id="product-search" placeholder="Cari product..." style="padding: 12px 20px; border: 2px solid #ddd; border-radius: 25px; font-size: 16px; width: 300px; max-width: 80%;">
+      <button onclick="filterProducts()" style="padding: 12px 25px; background: #ff523b; color: white; border: none; border-radius: 25px; margin-left: 10px; cursor: pointer;">🔍 Cari</button>
+      <button onclick="clearSearch()" style="padding: 12px 25px; background: #6c757d; color: white; border: none; border-radius: 25px; margin-left: 10px; cursor: pointer;">Clear</button>
+    </div>
+    
+    <div class="pro-container">
+        
+        <!-- Product 1 -->
+        <div class="pro" data-id="1" data-name="Kaos Astronaut Kartun" data-price="78000">
+            <img src="image/product/Elbert____Shirt_met_lange_mouwen__1_-removebg-preview (1) 1.png" alt="Kaos">
+            <div class="des">
+                <span>adidas</span>
+                <h5>Kaos Astronaut Kartun</h5>
+                <div class="star">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half-o"></i>
+                    <span class="rating-value">4.5</span>
+                </div>
+                <h4>78k</h4>
+            </div>
+            <a href="#" class="add-to-cart-btn" onclick="addToCartShop(event, this)">🛒 Tambah ke Keranjang</a>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="pro" data-id="2" data-name="Kaos Olahraga Tinggi Performa" data-price="95000">
+            <img src="image/product/p2.png" alt="Kaos">
+            <div class="des">
+                <span>nike</span>
+                <h5>Kaos Olahraga Tinggi Performa</h5>
+                <div class="star">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <span class="rating-value">5.0</span>
+                </div>
+                <h4>95k</h4>
+            </div>
+            <a href="#" class="add-to-cart-btn" onclick="addToCartShop(event, this)">🛒 Tambah ke Keranjang</a>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="pro" data-id="3" data-name="Kemeja Polo Klasik" data-price="82000">
+            <img src="image/product/p3.png" alt="Kemeja">
+            <div class="des">
+                <span>puma</span>
+                <h5>Kemeja Polo Klasik</h5>
+                <div class="star">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half-o"></i>
+                    <span class="rating-value">4.5</span>
+                </div>
+                <h4>82k</h4>
+            </div>
+            <a href="#" onclick="addToCartShop(event, this);return false;" class="add-to-cart-btn">🛒 Tambah ke Keranjang</a>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="pro" data-id="4" data-name="Tank Top Latihan" data-price="88000">
+            <img src="image/product/p4.png" alt="Tank Top">
+            <div class="des">
+                <span>under armour</span>
+                <h5>Tank Top Latihan</h5>
+                <div class="star">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <span class="rating-value">5.0</span>
+                </div>
+                <h4>88k</h4>
+            </div>
+            <a href="#" onclick="addToCartShop(event, this); return false;" class="add-to-cart-btn">🛒 Tambah ke Keranjang</a>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="pro" data-id="5" data-name="Kaos Sablon Grafis" data-price="75000">
+            <img src="image/product/p5.png" alt="Kaos">
+            <div class="des">
+                <span>reebok</span>
+                <h5>Kaos Sablon Grafis</h5>
+                <div class="star">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half-o"></i>
+                    <span class="rating-value">4.5</span>
+                </div>
+                <h4>75k</h4>
+            </div>
+
+            <a href="#" onclick="addToCartShop(event, this); return false;" class="add-to-cart-btn">🛒 Tambah ke Keranjang</a>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="pro" data-id="6" data-name="Kemeja Polo Bergaris" data-price="92000">
+            <img src="image/product/p6.png" alt="Kemeja">
+            <div class="des">
+                <span>adidas</span>
+                <h5>Kemeja Polo Bergaris</h5>
+                <div class="star">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <span class="rating-value">5.0</span>
+                </div>
+                <h4>92k</h4>
+            </div>
+            <a href="#" onclick="addToCartShop(event, this); return false;" class="add-to-cart-btn">🛒 Tambah ke Keranjang</a>
+        </div>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    updateCartCountShop();
+    setTimeout(initComments, 100);
+});
+
+window.filterProducts = function() {
+    const query = document.getElementById('product-search').value.toLowerCase();
+    document.querySelectorAll('.pro').forEach(product => {
+        const name = product.querySelector('h5').textContent.toLowerCase();
+        product.style.display = name.includes(query) ? 'block' : 'none';
+    });
+    initComments();
+};
+
+window.clearSearch = function() {
+    document.getElementById('product-search').value = '';
+    window.filterProducts();
+};
+
+document.getElementById('product-search')?.addEventListener('input', window.filterProducts);
+</script>
+</body>
+</html>

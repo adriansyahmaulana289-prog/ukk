@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Pembayaran - Monster Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+<body>
+<section id="header">
+    <a href="index.html"><img src="image/logo.png" class="logo" alt="Logo"></a>
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="shop.html">Toko</a></li>
+            <li><a href="about.html">Tentang</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li><a href="login.html">Masuk</a></li>
+            <li><a href="admin.html">Admin</a></li>
+            <li><a href="petugas.html">Petugas</a></li>
+            <li><a href="tracking.html">Lacak Pesanan</a></li>
+            <li><a href="payment-tracking.html" class="active">Tracking Pembayaran</a></li>
+            <li style="padding: 0;"><a href="cart.html" class="cart-link">🛒 <span id="cart-count-payment">0</span></a></li>
+        </ul>
+    </div>
+</section>
+
+<section id="payment-tracking" class="section-p1">
+    <h2><i class="fa fa-credit-card"></i> Tracking Pembayaran</h2>
+    <div class="tracking-container">
+        <form id="paymentTrackingForm">
+            <input type="text" id="orderIdPayment" placeholder="Masukkan ID Pesanan atau No.Resi" required>
+            <button type="submit" class="normal">Cek Pembayaran</button>
+        </form>
+        <div id="payment-result" style="margin-top: 30px;"></div>
+    </div>
+    
+    <div class="recent-payments">
+        <h3>Pembayaran Terbaru</h3>
+        <div id="recent-payments-list"></div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    updateCartCountPayment();
+    
+    const form = document.getElementById('paymentTrackingForm');
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        trackPayment();
+    });
+    
+    loadRecentPayments();
+});
+
+function trackPayment() {
+    const query = document.getElementById('orderIdPayment').value.trim().toUpperCase();
+    const result = document.getElementById('payment-result');
+    
+    const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+    const order = orders.find(o => o.id === query || o.resi === query);
+    
+    if (order) {
+        const paymentStatus = order.payment_status || 'Pending';
+        result.innerHTML = `
+            <div class="tracking-card payment-card">
+                <h4>Pesanan #${order.id} | Resi: ${order.resi || 'Belum ada'}</h4>
+                <div class="payment-status-badge ${getPaymentStatusClass(paymentStatus)}">
+                    <i class="fa ${getPaymentStatusIcon(paymentStatus)}"></i> ${paymentStatus}
+                </div>
+                <div class="payment-timeline">
+                    <div class="timeline-item ${paymentStatus === 'Pending' ? 'active' : ''}">
+                        <div class="timeline-icon">1</div>
+                        <div class="timeline-content">Pesanan Dibuat</div>
+                    </div>
+                    <div class="timeline-item ${paymentStatus === 'Paid' ? 'active' : ''}">
+                        <div class="timeline-icon">2</div>
+                        <div class="timeline-content">Pembayaran Diterima (COD)</div>
+                    </div>
+                    <div class="timeline-item ${['Verified', 'Refunded'].includes(paymentStatus) ? 'active' : ''}">
+                        <div class="timeline-icon">3</div>
+                        <div class="timeline-content">Pembayaran Diverifikasi</div>
+                    </div>
+                    <div class="timeline-item ${paymentStatus === 'Refunded' ? 'active' : ''}">
+                        <div class="timeline-icon">4</div>
+                        <div class="timeline-content">Refund Diproses</div>
+                    </div>
+                </div>
+                <div class="payment-details">
+                    <p><strong>Pelanggan:</strong> ${order.nama}</p>
+                    <p><strong>Total:</strong> ${order.total}</p>
+                    <p><strong>Metode:</strong> COD (Bayar di Tempat)</p>
+                    <p><strong>Status Pesanan:</strong> ${order.status}</p>
+                </div>
+            </div>
+        `;
+    } else {
+        result.innerHTML = `
+            <div class="tracking-card error">
+                <h4>Pesanan tidak ditemukan</h4>
+                <p>Cek ID Pesanan/No.Resi atau hubungi customer service</p>
+            </div>
+        `;
+    }
+}
+
+function getPaymentStatusClass(status) {
+    const classes = {
+        'Pending': 'pending',
+        'Paid': 'paid',
+        'Verified': 'verified',
+        'Refunded': 'refunded'
+    };
+    return classes[status] || 'pending';
+}
+
+function getPaymentStatusIcon(status) {
+    const icons = {
+        'Pending': 'fa-clock-o',
+        'Paid': 'fa-check-circle',
+        'Verified': 'fa-thumbs-up',
+        'Refunded': 'fa-undo'
+    };
+    return icons[status] || 'fa-clock-o';
+}
+
+function loadRecentPayments() {
+    const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+    const list = document.getElementById('recent-payments-list');
+    
+    if (orders.length === 0) {
+        list.innerHTML = '<p>Belum ada data pembayaran. Buat pesanan di checkout.</p>';
+        return;
+    }
+    
+    const recent = orders.slice(-5).reverse();
+    list.innerHTML = recent.map(order => {
+        const paymentStatus = order.payment_status || 'Pending';
+        return `
+            <div class="payment-item" onclick="trackPaymentFromHistory('${order.id}')">
+                <div class="payment-header">
+                    <span>#${order.id}</span>
+                    <span class="payment-badge ${getPaymentStatusClass(paymentStatus)}">${paymentStatus}</span>
+                </div>
+                <div class="payment-info">
+                    <span>${order.nama}</span>
+                    <span>${order.total}</span>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function trackPaymentFromHistory(id) {
+    document.getElementById('orderIdPayment').value = id;
+    trackPayment();
+}
+
+function updateCartCountPayment() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    document.getElementById('cart-count-payment').textContent = cart.reduce((t, i) => t + i.quantity, 0, 0);
+}
+</script>
+
+<style>
+.tracking-container {
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+#paymentTrackingForm {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+#paymentTrackingForm input {
+    flex: 1;
+    padding: 18px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    font-size: 16px;
+}
+.payment-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    text-align: center;
+}
+.payment-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+.payment-status-badge.pending { background: #fff3cd; color: #856404; }
+.payment-status-badge.paid { background: #d1ecf1; color: #0c5460; }
+.payment-status-badge.verified { background: #d4edda; color: #155724; }
+.payment-status-badge.refunded { background: #f8d7da; color: #721c24; }
+.payment-timeline {
+    display: flex;
+    justify-content: space-between;
+    margin: 30px 0;
+    position: relative;
+}
+.payment-timeline::before {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #eee;
+}
+.timeline-item {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    opacity: 0.5;
+}
+.timeline-item.active {
+    opacity: 1;
+}
+.timeline-icon {
+    width: 50px;
+    height: 50px;
+    background: #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #666;
+    margin: 0 auto 10px;
+    font-size: 18px;
+}
+.timeline-item.active .timeline-icon {
+    background: #ff523b;
+    color: white;
+}
+.payment-details {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+    text-align: left;
+}
+.payment-details p {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+.recent-payments {
+    max-width: 900px;
+    margin: 0 auto;
+}
+.payment-item {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+.payment-item:hover {
+    transform: translateY(-5px);
+}
+.payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.payment-badge {
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.payment-badge.pending { background: #fff3cd; color: #856404; }
+.payment-badge.paid { background: #d1ecf1; color: #0c5460; }
+.payment-badge.verified { background: #d4edda; color: #155724; }
+.payment-badge.refunded { background: #f8d7da; color: #721c24; }
+.payment-info {
+    display: flex;
+    justify-content: space-between;
+    color: #666;
+}
+@media (max-width: 768px) {
+    #paymentTrackingForm { flex-direction: column; }
+    .payment-timeline { flex-direction: column; gap: 20px; }
+    .payment-timeline::before { display: none; }
+}
+</style>
+</body>
+</html>
+

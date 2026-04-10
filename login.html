@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Website Ecommerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="header">
+        <a href="index.html"><img src="image/user.png" class="user" alt="user"></a>
+        <div>
+            <ul id="navbar">
+                <li style="padding: 0;"><a href="cart.html" class="cart-link">🛒<span id="cart-count-login">0</span></a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </section>
+
+    <section id="login" class="section-p1">
+        <div class="login-container">
+<h2>👤 Masuk User - Terima Pesanan</h2>
+<p><strong>✅ Fitur Terima Pesanan:</strong> Login → Profile → Riwayat Pesanan → Klik "✅ Terima Pesanan" pada status Menunggu Konfirmasi</p>
+            <p>Masukkan alamat Gmail dan kata sandi Anda untuk login.</p>
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Alamat Gmail" required>
+                <input type="password" id="password" placeholder="Kata Sandi" required>
+                <button type="submit" class="normal">Masuk</button>
+            </form>
+            <p id="error-message" style="color: red; display: none;">Email atau kata sandi salah. Gunakan alamat Gmail.</p>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+
+            // Improved validation: check if email is valid Gmail format
+            const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+            if (gmailRegex.test(email) && password.length >= 6) {
+                // Simulate user data
+                const user = {
+                    email: email,
+                    name: email.split('@')[0],
+                    given_name: email.split('@')[0],
+                    picture: 'https://via.placeholder.com/50' // Placeholder image
+                };
+
+                // Store in localStorage
+                localStorage.setItem('user', JSON.stringify(user));
+
+                // Redirect to profile dashboard
+                window.location.href = 'profile.html';
+            } else {
+                if (!gmailRegex.test(email)) {
+                    errorMessage.textContent = 'Please enter a valid Gmail address (e.g., example@gmail.com).';
+                } else if (password.length < 6) {
+                    errorMessage.textContent = 'Password must be at least 6 characters long.';
+                }
+                errorMessage.style.display = 'block';
+            }
+        });
+
+        // Check if already logged in
+        window.onload = function() {
+            const user = localStorage.getItem('user');
+            if (user) {
+                window.location.href = 'profile.html';
+            }
+            updateCartCountLogin();
+        };
+
+        function updateCartCountLogin() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            const cartCount = document.getElementById('cart-count-login');
+            if (cartCount) cartCount.textContent = count;
+        };
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

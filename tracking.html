@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lacak & Hubungi Petugas - Monster Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+<body>
+<section id="header">
+    <a href="index.html"><img src="image/logo.png" class="logo" alt="Logo"></a>
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="shop.html">Toko</a></li>
+            <li><a href="about.html">Tentang</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li><a href="login.html">Masuk</a></li>
+            <li><a href="profile.html">Profil</a></li>
+            <li style="padding: 0;"><a href="cart.html" class="cart-link">
+                🛒<span id="cart-count-tracking">0</span>
+            </a></li>
+        </ul>
+    </div>
+</section>
+
+<section id="tracking" class="section-p1">
+    <div class="page-hero">
+        <h2>📦 Lacak Pesanan</h2>
+        <p>Pantau status pesanan Anda secara real-time</p>
+    </div>
+
+    <div class="tracking-container">
+        <!-- Status Cards -->
+        <div class="status-grid" id="statusGrid">
+            <!-- JS will populate: Diproses | Dikirim | Selesai -->
+        </div>
+
+        <!-- Lacak & Hubungi Petugas - MAIN FEATURE -->
+        <div class="petugas-section" id="petugasSection">
+            <div class="petugas-header">
+                <h2>📞 Lacak & Hubungi Petugas</h2>
+                <p id="trackingDesc">Loading...</p>
+            </div>
+
+            <!-- Petugas Info -->
+            <div class="petugas-card">
+                <div class="petugas-avatar">
+                    <i class="fa fa-user-tie"></i>
+                </div>
+                <div class="petugas-info">
+                    <h3 id="petugasTitle">Loading...</h3>
+                    <p id="petugasDesc">Loading...</p>
+                </div>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="petugas-actions">
+                <button class="petugas-btn primary" onclick="hubungiPetugas()">
+                    📞 <span id="callBtn">Loading...</span>
+                </button>
+                <button class="petugas-btn secondary" onclick="chatKurir()">
+                    💬 <span id="chatBtn">Loading...</span>
+                </button>
+                <button class="petugas-btn info" onclick="lihatDetailPengiriman()">
+                    📋 Lihat Detail Pengiriman
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+<script src="petugas-functions.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    updateCartCountTracking();
+    initTrackingPajangan();
+});
+
+function updateCartCountTracking() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    document.getElementById('cart-count-tracking').textContent = cart.reduce((t, i) => t + i.quantity, 0);
+}
+
+function initTrackingPajangan() {
+    // Wait for trackingFeature to load
+    setTimeout(() => {
+        if (window.trackingFeature) {
+            loadTrackingFeature();
+        } else {
+            // Fallback static data
+            document.getElementById('trackingDesc').textContent = "Pantau status pesanan secara real-time dan hubungi petugas untuk mengetahui posisi paket lebih detail.";
+            document.getElementById('petugasTitle').textContent = "Petugas Pengiriman";
+            document.getElementById('petugasDesc').textContent = "Kurir sedang menangani pesanan Anda. Hubungi untuk informasi lebih lanjut.";
+            document.getElementById('callBtn').textContent = "Hubungi Petugas";
+            document.getElementById('chatBtn').textContent = "Chat Kurir";
+            loadStaticStatuses();
+        }
+    }, 100);
+}
+
+function loadTrackingFeature() {
+    const tf = window.trackingFeature;
+    
+    // Descriptions
+    document.getElementById('trackingDesc').textContent = tf.tracking.desc + ' dan hubungi petugas untuk mengetahui posisi paket lebih detail.';
+    document.getElementById('petugasTitle').textContent = tf.courier.title;
+    document.getElementById('petugasDesc').textContent = 'Kurir sedang menangani pesanan Anda. ' + tf.courier.desc;
+    document.getElementById('callBtn').textContent = tf.courier.actions.call;
+    document.getElementById('chatBtn').textContent = tf.courier.actions.chat;
+    
+    // Status cards
+    const statusGrid = document.getElementById('statusGrid');
+    const statuses = tf.status;
+    statusGrid.innerHTML = `
+        <div class="status-card diproses">
+            <div class="status-icon">📦</div>
+            <h4>Diproses</h4>
+            <p>${statuses.diproses}</p>
+        </div>
+        <div class="status-card dikirim">
+            <div class="status-icon">🚚</div>
+            <h4>Dikirim</h4>
+            <p>${statuses.dikirim}</p>
+        </div>
+        <div class="status-card selesai">
+            <div class="status-icon">✅</div>
+            <h4>Selesai</h4>
+            <p>${statuses.selesai}</p>
+        </div>
+    `;
+}
+
+// CTA Functions - Dummy actions
+function hubungiPetugas() {
+    alert('📞 Menghubungi Petugas Pengiriman...\n\nNo. WhatsApp: 0812-3456-7890\n\n(Real implementation: window.open("https://wa.me/6281234567890")');
+}
+
+function chatKurir() {
+    // Demo WhatsApp link
+    window.open('https://wa.me/6281234567890?text=Saya ingin tanya status pesanan saya');
+}
+
+function lihatDetailPengiriman() {
+    const detail = `
+📋 DETAIL PENGIRIMAN
+
+• Status: Dikirim
+• Resi: SPX123456789
+• Kurir: Petugas Pengiriman  
+• Estimasi: 1-2 hari
+• Lokasi Saat Ini: Dalam Perjalanan
+
+Hubungi kurir untuk update terkini!
+    `;
+    alert(detail);
+}
+
+function loadStaticStatuses() {
+    const statusGrid = document.getElementById('statusGrid');
+    statusGrid.innerHTML = `
+        <div class="status-card diproses">
+            <div class="status-icon">📦</div>
+            <h4>Diproses</h4>
+            <p>Pesanan sedang dikemas</p>
+        </div>
+        <div class="status-card dikirim">
+            <div class="status-icon">🚚</div>
+            <h4>Dikirim</h4>
+            <p>Paket dalam perjalanan menuju alamat Anda</p>
+        </div>
+        <div class="status-card selesai">
+            <div class="status-icon">✅</div>
+            <h4>Selesai</h4>
+            <p>Pesanan telah sampai di tujuan</p>
+        </div>
+    `;
+}
+</script>
+
+<style>
+.tracking-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.status-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.status-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.status-card.diproses { border-top: 5px solid #ffc107; }
+.status-card.dikirim { border-top: 5px solid #17a2b8; }
+.status-card.selesai { border-top: 5px solid #28a745; }
+
+.status-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.status-card h4 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.status-card p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Petugas Section - MAIN FEATURE */
+.petugas-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 50px 30px;
+    border-radius: 25px;
+    margin: 50px 0;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+}
+
+.petugas-header h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.petugas-header p {
+    font-size: 18px;
+    opacity: 0.95;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.petugas-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.petugas-avatar {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.petugas-info h3 {
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+
+.petugas-info p {
+    opacity: 0.9;
+    font-size: 16px;
+}
+
+.petugas-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.petugas-btn {
+    padding: 18px 35px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    min-width: 200px;
+}
+
+.petugas-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.petugas-btn.primary {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+}
+
+.petugas-btn.secondary {
+    background: linear-gradient(45deg, #00d2d3, #54a0ff);
+    color: white;
+}
+
+.petugas-btn.info {
+    background: linear-gradient(45deg, #a8edea, #fed6e3);
+    color: #333;
+}
+
+@media (max-width: 768px) {
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .petugas-section {
+        padding: 30px 20px;
+        margin: 30px 0;
+    }
+    
+    .petugas-header h2 {
+        font-size: 28px;
+    }
+    
+    .petugas-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .petugas-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .petugas-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+}
+</style>
+</body>
+</html>
+

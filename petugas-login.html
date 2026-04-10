@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Petugas - Monster Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="header">
+    <a href="index.html"><img src="image/logo.png" class="logo" alt="Logo"></a>
+</section>
+
+<section id="petugas-login" class="section-p1">
+    <div class="login-container">
+        <h2>🔐 Login Petugas</h2>
+<p>Silakan masukkan username dan password petugas Anda.</p>
+        <form id="petugas-login-form">
+<input type="text" id="petugas-username" placeholder="Username" required>
+<input type="password" id="petugas-password" placeholder="Password" required>
+            <button type="submit" class="normal">Masuk Petugas</button>
+        </form>
+<style>
+.spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ffffff20;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 8px;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.login-container input {
+  margin-bottom: 15px;
+}
+</style>
+<p id="petugas-error" style="color: red; display: none;"></p>
+        <div style="margin-top: 20px;">
+            <a href="login.html" class="normal">← Login User</a> | 
+            <a href="admin-login.html" class="normal">Admin Login</a>
+        </div>
+    </div>
+</section>
+
+<script>
+document.getElementById('petugas-login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+const username = document.getElementById('petugas-username').value.trim();
+    const password = document.getElementById('petugas-password').value;
+    const error = document.getElementById('petugas-error');
+    const submitBtn = document.querySelector('button[type="submit"]');
+    
+    // Attempt counter
+    let attempts = parseInt(localStorage.getItem('petugasAttempts') || '0');
+    if (attempts >= 3) {
+        error.textContent = 'Terlalu banyak percobaan. Tunggu 1 menit.';
+        submitBtn.disabled = true;
+        setTimeout(() => {
+            localStorage.removeItem('petugasAttempts');
+            submitBtn.disabled = false;
+            error.style.display = 'none';
+        }, 60000);
+        return;
+    }
+    
+    const credentials = {username: 'petugas', password: 'petugas123'};
+    
+    if (username === credentials.username && password === credentials.password) {
+        localStorage.setItem('petugasLoggedIn', 'true');
+        localStorage.setItem('petugasUser', username);
+        localStorage.removeItem('petugasAttempts');
+        
+        // Loading spinner
+        submitBtn.innerHTML = 'Memproses... <span class="spinner"></span>';
+        submitBtn.disabled = true;
+        setTimeout(() => {
+            window.location.href = 'petugas.html';
+        }, 1000);
+    } else {
+        attempts++;
+        localStorage.setItem('petugasAttempts', attempts.toString());
+        error.textContent = `Login salah! Sisa percobaan: ${3 - attempts}`;
+        error.style.display = 'block';
+    }
+
+});
+</script>
+</body>
+</html>

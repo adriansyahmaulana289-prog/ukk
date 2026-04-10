@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Website Ecommerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+<body>
+<section id="header">
+    <a href="index.html"><img src="image/logo.png" class="logo" alt="Logo"></a>
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="shop.html">Toko</a></li>
+            <li><a href="about.html">Tentang</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li><a href="login.html">Masuk</a></li>
+            <li><a href="tracking.html">Lacak Pesanan</a></li>
+            <li><a href="cart.html" class="cart-link">🛒<span id="cart-count-checkout">0</span></a></li>
+        </ul>
+    </div>
+</section>
+
+<section id="checkout" class="section-p1">
+    <h2>Checkout & Pembayaran</h2>
+    <div class="checkout-container">
+        <div class="checkout-left">
+            <h3>Alamat Pengiriman</h3>
+            <form id="addressForm">
+                <input type="text" id="nama" placeholder="Nama Lengkap *" required>
+                <input type="text" id="alamat" placeholder="Alamat Lengkap *" required>
+                <input type="text" id="kodepos" placeholder="Kode Pos *" pattern="[0-9]{5}" required>
+                <input type="tel" id="telepon" placeholder="Nomor Telepon *" required>
+                <input type="email" id="email" placeholder="Email *" required>
+            </form>
+        </div>
+        <div class="checkout-right">
+            <h3>Ringkasan Pesanan</h3>
+            <div id="checkout-items"></div>
+            <div class="total">
+                <div class="subtotal">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">Rp 0</span>
+                </div>
+                <div class="diskon">
+                    <span>Diskon (20%):</span>
+                    <span id="diskon" class="diskon-text">- Rp 0</span>
+                </div>
+                <div class="ongkir">
+                    <span>Ongkir:</span>
+                    <span>Rp 10.000</span>
+                </div>
+                <h4>Total: <span id="checkout-total">Rp 10.000</span></h4>
+            </div>
+            <button class="normal checkout-btn-final" onclick="validateAndCompleteOrder()">
+                Konfirmasi Pesanan COD
+            </button>
+            <div id="validation-message"></div>
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    updateCartCount();
+    loadCheckout();
+});
+
+function loadCheckout() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const itemsEl = document.getElementById('checkout-items');
+    let subtotal = 0, diskonTotal = 0;
+    
+    if (cart.length === 0) {
+        window.location.href = 'cart.html';
+        return;
+    }
+    
+    itemsEl.innerHTML = '';
+    cart.forEach(item => {
+        const originalPrice = parseFloat(item.originalPrice || item.price.replace('k', '000'));
+        const price = firstPurchase ? originalPrice * 0.8 : originalPrice;
+        const itemTotal = price * item.quantity;
+        subtotal += itemTotal;
+        if (firstPurchase) diskonTotal += originalPrice * 0.2 * item.quantity;
+        
+        const div = document.createElement('div');
+        div.className = 'checkout-item';
+        div.innerHTML = `<span>${item.name} ×${item.quantity}</span><span>${formatRupiah(itemTotal)}</span>`;
+        itemsEl.appendChild(div);
+    });
+    
+    document.getElementById('subtotal').textContent = formatRupiah(subtotal);
+    document.getElementById('diskon').textContent = `- ${formatRupiah(diskonTotal)}`;
+    document.getElementById('checkout-total').textContent = formatRupiah(subtotal - diskonTotal + 10000);
+}
+
+function validateAndCompleteOrder() {
+    const formData = {
+        nama: document.getElementById('nama').value.trim(),
+        alamat: document.getElementById('alamat').value.trim(),
+        kodepos: document.getElementById('kodepos').value.trim(),
+        telepon: document.getElementById('telepon').value.trim(),
+        email: document.getElementById('email').value.trim()
+    };
+    
+    const errors = [];
+    if (!formData.nama) errors.push('Nama wajib');
+    if (!formData.alamat) errors.push('Alamat wajib');
+    if (!/^\d{5}$/.test(formData.kodepos)) errors.push('Kode pos 5 digit');
+    if (!formData.telepon || formData.telepon.length < 10) errors.push('Telepon tidak valid');
+    if (!formData.email.includes('@')) errors.push('Email tidak valid');
+    
+    const msgEl = document.getElementById('validation-message');
+    if (errors.length) {
+        msgEl.textContent = errors.join(', ');
+        msgEl.style.color = 'red';
+        msgEl.style.display = 'block';
+        return;
+    }
+    
+    msgEl.style.display = 'none';
+    
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const subtotal = parseInt(document.getElementById('subtotal').textContent.replace(/[^\d]/g, '')) || 0;
+    const diskon = parseInt(document.getElementById('diskon').textContent.replace(/[^\d]/g, '')) || 0;
+    
+        const order = {
+        id: 'ORD' + Date.now().toString().slice(-4),
+        resi: 'JNE' + Date.now().toString().slice(-6),
+        ...formData,
+        items: cart,
+        subtotal, diskon, ongkir: 10000, total: subtotal - diskon + 10000,
+        date: new Date().toLocaleString('id-ID'),
+        status: 'Menunggu Konfirmasi',
+        payment_status: 'Pending',
+        payment_method: 'COD'
+    };
+    
+    let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+    orders.push(order);
+    localStorage.setItem('orders', JSON.stringify(orders));
+    
+    localStorage.setItem('firstPurchase', 'false');
+    localStorage.removeItem('cart');
+    
+    alert(`Pesanan berhasil! ID: ${order.id}\nResi: ${order.resi}\nTotal: Rp ${(order.total).toLocaleString()}`);
+    window.location.href = 'index.html?success=true';
+}
+
+function formatRupiah(amount) {
+    return 'Rp ' + Math.round(amount).toLocaleString('id-ID');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil User - Ecommerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+<body>
+<section id="header">
+    <a href="index.html"><img src="image/user.png" class="user" alt="user"></a>
+    <div>
+        <ul id="navbar">
+            <li style="padding: 0;"><a href="cart.html" class="cart-link">🛒<span id="cart-count-profile">0</span></a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</section>
+
+<section id="profile" class="section-p1">
+    <h2><i class="fa fa-user"></i> Profil User</h2>
+    
+    <div class="profile-tabs">
+        <button class="tab-btn active" onclick="showTab('info')">Info Profil</button>
+        <button class="tab-btn" onclick="showTab('orders')">Riwayat Pesanan</button>
+        <button class="tab-btn" onclick="showTab('tracking')">Lacak Pesanan</button>
+    </div>
+    
+    <div id="info-tab" class="tab-content active">
+        <div class="profile-info">
+            <div class="profile-avatar">
+                <img id="user-avatar" src="image/user/default.png" alt="Avatar" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover;">
+            </div>
+            <div class="user-details">
+                <h3 id="user-name">Loading...</h3>
+                <p id="user-email">Loading...</p>
+                <p id="user-password" style="color: #666; font-family: monospace;">*** Protected ***</p>
+                <button onclick="logout()" class="normal" style="background: #dc3545;">Keluar</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="orders-tab" class="tab-content">
+        <div class="order-history">
+            <h3><i class="fa fa-history"></i> Riwayat Pesanan</h3>
+            <div id="user-orders-list" style="max-height: 400px; overflow-y: auto;">
+                <p>Loading...</p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="tracking-tab" class="tab-content">
+        <div class="tracking-container">
+            <form id="trackingForm">
+                <input type="text" id="noResi" placeholder="Masukkan Nomor Resi atau ID Pesanan *" required>
+                <button type="submit" class="normal">Lacak</button>
+            </form>
+            <div id="tracking-result" style="margin-top: 30px;"></div>
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadUserProfile();
+    updateCartCountProfile();
+    showTab = function(tabName) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(tabName + '-tab').classList.add('active');
+        event.target.classList.add('active');
+        if (tabName === 'orders') loadUserOrders();
+        if (tabName === 'tracking') loadTrackingTab();
+    };
+    
+    document.getElementById('trackingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        trackOrder();
+    });
+});
+
+function loadUserProfile() {
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user) {
+        document.querySelector('.profile-info').innerHTML = '<h3>Silakan <a href="login.html">login</a> untuk lihat profil!</h3>';
+        document.querySelector('.order-history h3').innerHTML = '<h3>Riwayat Pesanan (login dulu)</h3>';
+        return;
+    }
+    
+    document.getElementById('user-name').textContent = user.given_name || user.name || 'User';
+    document.getElementById('user-email').textContent = user.email || 'user@gmail.com';
+    document.getElementById('user-password').textContent = '*** Protected ***';
+    document.getElementById('user-avatar').src = user.picture || 'image/user/default.png';
+    
+    loadUserOrders();
+}
+
+function loadUserOrders() {
+    let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+    const user = JSON.parse(localStorage.getItem('user'));
+    
+    // Demo data jika kosong
+    if (orders.length === 0 && user) {
+        orders = [
+            {
+                id: 'ORD001',
+                nama: user.given_name || user.name,
+                email: user.email,
+                total: '245k',
+                telepon: '08123456789',
+                status: 'Dikirim',
+                date: '2024-01-15'
+            },
+            {
+                id: 'ORD002',
+                nama: user.given_name || user.name,
+                email: user.email,
+                total: '178k',
+                telepon: '08123456789',
+                status: 'Menunggu Konfirmasi',
+                date: '2024-01-12'
+            },
+            {
+                id: 'ORD003',
+                nama: user.given_name || user.name,
+                email: user.email,
+                total: '320k',
+                telepon: '08123456789',
+                status: 'Dalam Perjalanan',
+                date: '2024-01-10'
+            }
+        ];
+        localStorage.setItem('orders', JSON.stringify(orders));
+    }
+    
+    const userOrders = orders.filter(order => order.nama === (user.given_name || user.name) || order.email === user.email);
+    
+    const list = document.getElementById('user-orders-list');
+    if (userOrders.length === 0) {
+        list.innerHTML = '<p>Tidak ada pesanan. <a href="shop.html">Belanja sekarang!</a></p>';
+        return;
+    }
+    
+    list.innerHTML = userOrders.map(order => `
+        <div class="user-order-item">
+            <div class="order-header">
+                <span>#${order.id}</span>
+                <span class="status ${order.status.toLowerCase().replace(/ /g, '-')}">${order.status}</span>
+            </div>
+            <div class="order-details">
+                <p><strong>Total: ${order.total}</strong></p>
+                <p>Tel: ${order.telepon}</p>
+                <small>Tgl: ${order.date || order.id.slice(-8)}</small>
+${order.status === 'Menunggu Konfirmasi' || order.status === 'Dikirim' ? `<button class="receive-btn" onclick="receiveOrder('${order.id}')">${order.status === 'Menunggu Konfirmasi' ? '✅ Terima Pesanan' : '📦 Pesanan Diterima'}</button>
+            <button class="complain-btn" onclick="submitComplaint('${order.id}')" style="background: #dc3545; margin-left: 10px;">⚠️ Komplain</button>` : `<button class="complain-btn" onclick="submitComplaint('${order.id}')" style="background: #dc3545;">⚠️ Komplain</button>`}
+            </div>
+        </div>
+    `).join('');
+}
+
+function updateCartCountProfile() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const count = cart.reduce((total, item) => total + item.quantity, 0);
+    const cartCount = document.getElementById('cart-count-profile');
+    if (cartCount) cartCount.textContent = count;
+}
+
+function logout() {
+    localStorage.removeItem('user');
+    window.location.reload();
+}
+
+function receiveOrder(orderId) {
+    if (!confirm('Konfirmasi terima pesanan #' + orderId + '?')) return;
+    
+    let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+    const orderIndex = orders.findIndex(o => o.id === orderId);
+    if (orderIndex !== -1) {
+        orders[orderIndex].status = 'Dalam Perjalanan';
+        localStorage.setItem('orders', JSON.stringify(orders));
+        loadUserOrders();
+        alert('✅ Pesanan #' + orderId + ' diterima dan dalam perjalanan!');
+    } else {
+        alert('Pesanan tidak ditemukan.');
+    }
+}
+
+function submitComplaint(orderId) {
+    const reason = prompt('Alasan komplain untuk #' + orderId + ':');
+    if (reason && reason.trim()) {
+        let complaints = JSON.parse(localStorage.getItem('complaints') || '[]');
+        const user = JSON.parse(localStorage.getItem('user'));
+        complaints.unshift({
+            id: 'comp' + Date.now(),
+            orderId: orderId,
+            customer: user.given_name || user.name,
+            reason: reason.trim(),
+            status: 'pending',
+            date: new Date().toLocaleDateString('id-ID')
+        });
+        localStorage.setItem('complaints', JSON.stringify(complaints));
+        alert('✅ Komplain terkirim ke petugas!');
+    }
+}
+
+function refreshOrders() {
+    loadUserOrders();
+}
+
+</script>
+
+<style>
+.profile-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+.profile-info {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.profile-avatar {
+    margin-bottom: 20px;
+}
+
+.user-details h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.user-details p {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.order-history {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.user-order-item {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.status {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-menunggu-konfirmasi { background: #ffc107; color: #000; }
+.status-dalam-perjalanan { background: #17a2b8; color: white; }
+.status-diterima { background: #6c757d; color: white; }
+.status-dikirim { background: #28a745; color: white; }
+.status-dikonfirmasi { background: #007bff; color: white; }
+
+.receive-btn {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.receive-btn:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .profile-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</body>
+</html>

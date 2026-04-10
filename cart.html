@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - Website Ecommerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+<body>
+<section id="header">
+    <a href="index.html"><img src="image/logo.png" class="logo" alt="Logo"></a>
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="shop.html">Toko</a></li>
+            <li><a href="about.html">Tentang</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+<li><a href="login.html">Masuk</a></li>
+<li><a href="tracking.html">Lacak Pesanan</a></li>
+            <li style="padding: 0;"><a href="cart.html" class="cart-link" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; font-size: 24px; color: #333; text-decoration: none;">
+                🛒<span id="cart-count" style="font-size: 12px; background: red; color: white; border-radius: 50%; padding: 2px 6px; margin-left: -10px; margin-top: -15px;">0</span>
+            </a></li>
+        </ul>
+    </div>
+</section>
+
+<section id="cart" class="section-p1">
+    <h2>Keranjang Belanja Anda</h2>
+    <div id="cart-items">
+        <!-- Cart items will be loaded here -->
+    </div>
+    <div id="cart-total">
+        <h3>Total Harga: <span id="total-price">Rp 0</span></h3>
+        <a href="checkout.html" class="normal checkout-btn" id="checkout-link" style="display: none; text-decoration: none; text-align: center;">
+            <i class="fa fa-arrow-right"></i> Lanjut Checkout
+        </a>
+    </div>
+</section>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadCartItems();
+});
+
+function formatCurrency(amount) {
+    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(amount);
+}
+
+function loadCartItems() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartItemsContainer = document.getElementById('cart-items');
+    const totalPriceElement = document.getElementById('total-price');
+    const checkoutLink = document.getElementById('checkout-link');
+
+    if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p>Keranjang Anda kosong. <a href="shop.html">Lanjut belanja</a></p>';
+        totalPriceElement.textContent = '0';
+        checkoutLink.style.display = 'none';
+        return;
+    }
+
+    let total = 0;
+    cartItemsContainer.innerHTML = '';
+
+    cart.forEach((item, index) => {
+        const itemTotal = parseFloat(item.price.replace('k', '000')) * item.quantity;
+        total += itemTotal;
+
+        const cartItem = document.createElement('div');
+        cartItem.className = 'cart-item';
+        cartItem.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover;">
+            <div class="item-details">
+                <h4>${item.name}</h4>
+                <p>Harga: ${formatCurrency(parseFloat(item.price.replace('k', '000')))}</p>
+                <p>Jumlah: 
+                    <button onclick="changeQuantity(${index}, -1)">-</button>
+                    ${item.quantity}
+                    <button onclick="changeQuantity(${index}, 1)">+</button>
+                </p>
+                <p>Total: ${formatCurrency(itemTotal)}</p>
+            </div>
+            <button onclick="removeItem(${index})">Hapus</button>
+        `;
+        cartItemsContainer.appendChild(cartItem);
+    });
+
+    totalPriceElement.textContent = formatCurrency(total);
+    checkoutLink.style.display = 'inline-block';
+    updateCartCount();
+}
+
+function changeQuantity(index, change) {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    if (cart[index]) {
+        cart[index].quantity += change;
+        if (cart[index].quantity <= 0) {
+            cart.splice(index, 1);
+        }
+        localStorage.setItem('cart', JSON.stringify(cart));
+        loadCartItems();
+    }
+}
+
+function removeItem(index) {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    loadCartItems();
+}
+
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const count = cart.reduce((total, item) => total + item.quantity, 0);
+    const cartCount = document.getElementById('cart-count');
+    if (cartCount) cartCount.textContent = count;
+}
+</script>
+</body>
+</html>
